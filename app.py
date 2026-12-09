@@ -6,7 +6,8 @@ from threading import Event
 
 app = QApplication([])
 
-# SELECT MONITOR 
+#Select Monitor
+
 pages = QStackedWidget()
 window = QWidget()
 window.setWindowTitle("Ambient Light")
@@ -16,7 +17,8 @@ window_layout = QVBoxLayout(window)
 window_layout.addWidget(pages)#
 
 
-#SELECT PAGE ############################################
+#Select Page
+
 select_page = QListWidget()
 select_layout = QVBoxLayout(select_page)
 select_layout.addWidget(QLabel("Choose your monitor"))
@@ -31,6 +33,7 @@ select_layout.addWidget(select_button)
 pages.addWidget(select_page)
 
 #Vibrance Slider<
+
 vibrance_label = QLabel("Vibrance: 65%")
 select_layout.addWidget(vibrance_label)
 
@@ -49,7 +52,8 @@ select_layout.addLayout(vibrance_row)
 
 
 
-#MODE PAGE #############################################
+#Mode Page
+
 mode_page = QWidget()
 mode_layout = QVBoxLayout(mode_page)
 
@@ -93,7 +97,8 @@ select_button.setObjectName("primaryButton")
 select_layout.setSpacing(12)
 
 
-# MANUAL PAGE ########################################
+#Manual Page
+
 manual_page = QWidget()
 manual_layout = QVBoxLayout(manual_page)
 manual_layout.addWidget(QLabel("Capture area"))
@@ -109,7 +114,8 @@ pages.addWidget(manual_page)
 manual_button.clicked.connect(lambda: pages.setCurrentWidget(manual_page))
 manual_back_button.clicked.connect(lambda: pages.setCurrentWidget(mode_page))
 
-#LIGHT OUTPUT <
+#Light Output < 
+
 output_label = QLabel("Choose LED output")
 output_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 manual_layout.addWidget(output_label)
@@ -135,6 +141,7 @@ for output_id, (text, row, column) in enumerate(output_positions):
 manual_layout.addLayout(output_grid)
 
 #Position save, Reselect, 
+
 saved_regions = {}
 selected_output = None
 
@@ -175,7 +182,6 @@ def choose_output(output_id):
     selected_output = output_id
     calibration_status.clear()
 
-##############################################################WORK HERE
 def save_current_region():
     if region_picker.region.isEmpty() or selected_output is None:
         calibration_status.setText("Draw a rectangle and choose an LED output.")
@@ -216,6 +222,7 @@ def more_calibration():
         calibration_status.setText("Draw another rectangle and choose its output.")
 
 #Light
+
 class LightingWorker(QThread):
     failed = Signal(str)
 
@@ -246,7 +253,7 @@ def show_lighting_error(message):
     calibration_status.setText(message)
 
 worker = None
-#####
+
 def finish_calibration():
     global worker
 
@@ -274,7 +281,8 @@ def finish_calibration():
     pages.setCurrentWidget(running_page)
     worker.start()
 
-#LAST PAGE ###########################################
+#Last Page
+
 running_page = QWidget()
 running_layout = QVBoxLayout(running_page)
 
@@ -323,7 +331,8 @@ output_group.idClicked.connect(choose_output)
 more_button.clicked.connect(more_calibration)
 finish_button.clicked.connect(finish_calibration)
 
-#STYLING
+
+
 window.setStyleSheet("""
     QWidget {
         background-color: #0b101c;
