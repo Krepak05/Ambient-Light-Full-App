@@ -3,8 +3,14 @@ from PySide6.QtCore import Qt, QThread, Signal
 from engine import names_of_all_avaliable_monitors, run_omen_effect
 from region_picker import RegionPicker
 from threading import Event
+from pathlib import Path
+from PySide6.QtGui import QIcon
 
 app = QApplication([])
+icon_path = Path(__file__).resolve().with_name("ambient-light.ico")
+app.setWindowIcon(QIcon(str(icon_path)))
+
+
 
 #Select Monitor
 
