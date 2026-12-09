@@ -43,3 +43,8 @@ class RegionPicker(QFrame):
         end_point = event.position().toPoint()
         rectangle = QRect(self.start_point, end_point).normalized()
         return rectangle.intersected(self.rect())
+
+    def clear_region(self):
+        self.start_point = None
+        self.region = QRect()
+        self.outline.hide()
