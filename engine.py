@@ -20,6 +20,7 @@ def read_monitor_model(monitor):
 
 
 ##### For my monitor TODO: make code for esp32
+
 def run_omen_effect(monitor_name, screen_number, regions, stop_event, vibrance=0.65):
     target_model = monitor_name.strip().casefold()
     if target_model != "omen x 25f":
@@ -57,7 +58,8 @@ def run_omen_effect(monitor_name, screen_number, regions, stop_event, vibrance=0
             stop_event.wait(0.15)
 
 
-#LIST THE PLUGGED MONITORS
+#List The Monitors
+
 def list_monitors():
     names_of_all_avaliable_monitors.clear()
 
@@ -67,8 +69,8 @@ def list_monitors():
             names_of_all_avaliable_monitors.append(model)
 
 
-# MSS GIVES BGTA TAKE 3 CHANNELS AND > RGB
-#                 Up the Vibrance        <
+#Up the Vibrance < 
+
 def average_rgb(pixels, vibrance=0.65):
     rgb = pixels[:, :, :3][:, :, ::-1].reshape(-1, 3).astype(float)
     accurate = rgb.mean(axis=0)
@@ -109,6 +111,7 @@ def read_output_colors(capture, display, regions, vibrance=0.65):
 
 
 #Send to omen build in light
+
 def send_omen_bottom(monitor, colors):
     rgb = colors.get(4)
     if rgb is None:
